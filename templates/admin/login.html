@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Acceso administrativo{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <form class="auth-card" method="post">
+    <span class="eyebrow">Acceso privado</span>
+    <h1>Panel administrativo</h1>
+    <p>Ingresa tus credenciales para administrar el contenido del portafolio.</p>
+
+    <label>Usuario
+      <input type="text" name="username" required autocomplete="username">
+    </label>
+    <label>Contraseña
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="button primary full" type="submit">Iniciar sesión</button>
+    <a class="text-link centered" href="{{ url_for('home') }}">← Volver al portafolio</a>
+  </form>
+</section>
+{% endblock %}

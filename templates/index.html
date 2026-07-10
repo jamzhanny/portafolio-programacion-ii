@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block title %}{{ content.materia.nombre }} · Portafolio{% endblock %}
+{% block content %}
+<section class="hero" id="inicio">
+  <div class="hero-copy reveal">
+    <div class="status-pill"><span></span> SISTEMA ACADÉMICO ACTIVO</div>
+    <span class="eyebrow">Universidad Tecnológica de Panamá</span>
+    <h1>Construyendo el futuro con <span class="python-gradient">Python</span><i>_</i></h1>
+    <p>{{ content.materia.descripcion }}</p>
+    <div class="tech-stack">
+      <span>PYTHON</span><span>FLASK</span><span>JSON</span><span>GITHUB</span>
+    </div>
+    <div class="hero-actions">
+      <a class="button primary magnetic" href="#trabajos">Explorar proyectos</a>
+      <a class="button ghost magnetic" href="#estudiante">Ver perfil</a>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal" data-tilt>
+    <div class="python-logo-art" aria-label="Símbolo decorativo inspirado en Python">
+      <div class="snake snake-blue"><b></b></div>
+      <div class="snake snake-yellow"><b></b></div>
+      <div class="orbit orbit-one"><em></em></div>
+      <div class="orbit orbit-two"><em></em></div>
+    </div>
+    <div class="terminal-card">
+      <div class="terminal-top"><span></span><span></span><span></span><small>portfolio.py</small></div>
+      <pre><code><span class="code-purple">class</span> <span class="code-blue">Portafolio</span>:
+    lenguaje = <span class="code-green">"Python"</span>
+    materia = <span class="code-green">"Programación II"</span>
+
+    <span class="code-purple">def</span> <span class="code-blue">crear_futuro</span>(self):
+        <span class="code-purple">return</span> [
+            <span class="code-green">"lógica"</span>,
+            <span class="code-green">"creatividad"</span>,
+            <span class="code-green">"innovación"</span>
+        ]</code></pre>
+      <div class="terminal-status"><span>● Python 3</span><span>UTF-8</span><span>Ready</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="metrics-strip reveal">
+  <div><strong data-counter="5">0</strong><span>Secciones</span></div>
+  <div><strong data-counter="{{ content.certificaciones|length }}">0</strong><span>Certificaciones</span></div>
+  <div><strong data-counter="{{ content.secciones.parciales|length + content.secciones.laboratorios|length + content.secciones.ejercicios|length + content.secciones.talleres|length + content.secciones.investigaciones|length }}">0</strong><span>Trabajos</span></div>
+  <div><strong>100%</strong><span>Python powered</span></div>
+</section>
+
+<section id="materia" class="section reveal">
+  <div class="section-heading">
+    <span>01</span>
+    <div>
+      <p class="eyebrow">Sobre la asignatura</p>
+      <h2>{{ content.materia.nombre }}</h2>
+    </div>
+  </div>
+  <div class="info-grid">
+    <article class="glass-card" data-tilt>
+      <h3>Universidad</h3>
+      <p>{{ content.materia.universidad }}</p>
+    </article>
+    <article class="glass-card" data-tilt>
+      <h3>Profesor</h3>
+      <p>{{ content.materia.profesor }}</p>
+    </article>
+    <article class="glass-card wide" data-tilt>
+      <h3>Descripción</h3>
+      <p>{{ content.materia.descripcion }}</p>
+    </article>
+  </div>
+</section>
+
+<section id="estudiante" class="section reveal">
+  <div class="section-heading">
+    <span>02</span>
+    <div>
+      <p class="eyebrow">Perfil académico</p>
+      <h2>Información del estudiante</h2>
+    </div>
+  </div>
+
+  <div class="profile-card" data-tilt>
+    <div class="profile-image">
+      {% if content.estudiante.foto %}
+        <img src="{{ url_for('uploaded_file', filename=content.estudiante.foto) }}" alt="Foto del estudiante">
+      {% else %}
+        <div class="avatar-placeholder">{{ content.estudiante.nombre[:1] | upper }}</div>
+      {% endif %}
+    </div>
+    <div class="profile-content">
+      <h3>{{ content.estudiante.nombre }}</h3>
+      <p class="profile-role">{{ content.estudiante.carrera }}</p>
+      <p>{{ content.estudiante.descripcion }}</p>
+      <div class="profile-meta">
+        {% if content.estudiante.facultad %}<span>{{ content.estudiante.facultad }}</span>{% endif %}
+        {% if content.estudiante.centro %}<span>{{ content.estudiante.centro }}</span>{% endif %}
+        {% if content.estudiante.correo %}<a href="mailto:{{ content.estudiante.correo }}">{{ content.estudiante.correo }}</a>{% endif %}
+      </div>
+      <div class="social-links">
+        {% if content.estudiante.github %}<a href="{{ content.estudiante.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if content.estudiante.linkedin %}<a href="{{ content.estudiante.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if content.certificaciones %}
+  <div class="subheading">
+    <h3>Certificaciones</h3>
+  </div>
+  <div class="card-grid">
+    {% for item in content.certificaciones %}
+      <article class="work-card" data-tilt>
+        <div class="work-card-number">{{ "%02d"|format(loop.index) }}</div>
+        <h3>{{ item.titulo }}</h3>
+        <p class="muted">{{ item.emisor }}{% if item.anio %} · {{ item.anio }}{% endif %}</p>
+        <p>{{ item.descripcion }}</p>
+        {% if item.archivo %}
+          <a class="text-link" href="{{ url_for('uploaded_file', filename=item.archivo) }}" target="_blank">Ver certificado →</a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<section id="habilidades" class="section reveal">
+  <div class="section-heading"><span>03</span><div><p class="eyebrow">Perfil técnico</p><h2>Mis habilidades</h2></div></div>
+  <div class="skills-grid">
+    {% for skill in content.habilidades %}
+    <article class="skill-card" data-tilt>
+      <div class="skill-head"><h3>{{ skill.nombre }}</h3><span>{{ skill.nivel }}%</span></div>
+      <p>{{ skill.descripcion }}</p>
+      <div class="skill-bar"><div class="skill-fill" data-width="{{ skill.nivel }}"></div></div>
+    </article>
+    {% else %}<div class="empty-state">Todavía no hay habilidades publicadas.</div>{% endfor %}
+  </div>
+</section>
+
+<section id="expectativas" class="section reveal">
+  <div class="section-heading"><span>04</span><div><p class="eyebrow">Reflexión académica</p><h2>Expectativas del curso</h2></div></div>
+  <div class="expectations-grid">
+    <article class="expectation-card" data-tilt><span class="expectation-number">01</span><h3>Al iniciar el curso</h3><p>{{ content.expectativas.inicio }}</p></article>
+    <article class="expectation-card" data-tilt><span class="expectation-number">02</span><h3>Lo que he logrado</h3><p>{{ content.expectativas.logros }}</p></article>
+  </div>
+</section>
+
+<section id="galeria" class="section reveal">
+  <div class="section-heading"><span>05</span><div><p class="eyebrow">Experiencias y evidencias</p><h2>Galería académica</h2></div></div>
+  {% if content.galeria %}
+  <div class="gallery-grid">
+    {% for item in content.galeria %}
+    <figure class="gallery-card" data-tilt>
+      <button class="gallery-open" type="button" data-image="{{ url_for('uploaded_file', filename=item.archivo) }}" data-title="{{ item.titulo }}" data-description="{{ item.descripcion }}">
+        <img src="{{ url_for('uploaded_file', filename=item.archivo) }}" alt="{{ item.titulo }}"><span class="gallery-overlay">Ver imagen</span>
+      </button>
+      <figcaption><h3>{{ item.titulo }}</h3><p>{{ item.descripcion }}</p></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty-state">Todavía no hay fotografías en la galería.</div>{% endif %}
+</section>
+<div class="lightbox" id="gallery-lightbox" aria-hidden="true"><button class="lightbox-close" type="button">×</button><div class="lightbox-content"><img src="" alt=""><div><h3></h3><p></p></div></div></div>
+
+<section id="trabajos" class="section reveal">
+  <div class="section-heading">
+    <span>06</span>
+    <div>
+      <p class="eyebrow">Evidencias académicas</p>
+      <h2>Trabajos del curso</h2>
+    </div>
+  </div>
+
+  {% for key, label in section_labels.items() %}
+    <div class="work-section" id="{{ key }}">
+      <div class="subheading">
+        <h3>{{ label }}</h3>
+        <span>{{ content.secciones[key] | length }} elemento(s)</span>
+      </div>
+
+      {% if content.secciones[key] %}
+        <div class="card-grid">
+          {% for item in content.secciones[key] %}
+            <article class="work-card" data-tilt>
+              <div class="work-card-number">{{ "%02d"|format(loop.index) }}</div>
+              <h3>{{ item.titulo }}</h3>
+              {% if item.fecha %}<p class="muted">{{ item.fecha }}</p>{% endif %}
+              <p>{{ item.descripcion }}</p>
+              {% if item.archivo %}
+                <a class="text-link" href="{{ url_for('uploaded_file', filename=item.archivo) }}" target="_blank">Abrir archivo →</a>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">Todavía no hay elementos publicados en esta sección.</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</section>
+{% endblock %}

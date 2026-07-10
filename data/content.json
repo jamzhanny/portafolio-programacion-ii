@@ -1,0 +1,137 @@
+{
+  "materia": {
+    "nombre": "Programación II",
+    "universidad": "Universidad Tecnológica de Panamá",
+    "profesor": "Napoleón Ibarra",
+    "descripcion": "Portafolio académico de Programación II.\r\nAquí están todas las actividades que hemos desarrollado a lo largo del semestre."
+  },
+  "estudiante": {
+    "nombre": "Jamz Hanny Rodríguez Reyes",
+    "cedula": "20-14-8464",
+    "carrera": "Licenciatura en Ciberseguridad",
+    "facultad": "Facultad de Ingeniería de Sistemas Computacionales",
+    "centro": "Centro Regional de Chiriquí",
+    "correo": "",
+    "descripcion": "Sobre Mí Soy Jamz Rodríguez, de nacionalidad colombiana. Mis intereses actuales abarcan la fotografía, la programación, la ciberseguridad y el aprendizaje continuo. Mi objetivo en esta materia es fortalecer mis conocimientos en programación con Python y Flask, comprendiendo cómo aplicar estas tecnologías de manera profesional. Aspiro a mejorar mis habilidades técnicas para que, en el futuro, pueda convertirme en un profesional capaz de desarrollar soluciones y proyectos empresariales que funcionen de forma eficiente y competitiva en el mercado. Estudiante interesado en Python, desarrollo web y ciberseguridad. Mis Hobbies son: \r\n-Fotografía \r\n-Creación de videos cinematográficos \r\n-Desarrollar proyectos de programación \r\n-Arreglar aparatos electrónicos",
+    "foto": "dab1f1a8ce2e4c5ab508516f6a420a1e.jpeg",
+    "github": "",
+    "linkedin": ""
+  },
+  "certificaciones": [
+    {
+      "id": "0fc97120783a4ac5b614a82266e123cd",
+      "titulo": "Seguridad en terminales",
+      "emisor": "Cisco Network Academy",
+      "anio": "2026",
+      "descripcion": "Plan de Estudios  \r\nSeguridad de Terminales – Ciberseguridad I (Tarde)\r\n\r\nCALENDARIO  \r\n18 de mayo de 2026 – 29 de junio de 2026\r\n\r\nIDIOMA  \r\nEspañol\r\n\r\nINSTRUCTOR  \r\nLeandro Espinoza Montenegro\r\n\r\nDESCRIPCIÓN DEL CURSO  \r\nAprenda los conocimientos fundamentales utilizados por un Analista Junior en Ciberseguridad para proteger redes, sistemas operativos y dispositivos finales. El curso desarrolla competencias para identificar vulnerabilidades, aplicar controles de seguridad y preservar la confidencialidad, integridad y disponibilidad de la información mediante buenas prácticas y herramientas ampliamente utilizadas en entornos profesionales.\r\n\r\nRECURSOS DE LABORATORIO  \r\nDurante el curso se utilizaron laboratorios de Packet Tracer, ejercicios prácticos, máquinas virtuales Windows y Linux, prácticas de endurecimiento de sistemas, análisis de malware, configuración de seguridad inalámbrica, exploración de DNS, listas de control de acceso (ACL), PowerShell, Linux CLI, cifrado de archivos y demás actividades orientadas al desarrollo de competencias prácticas en ciberseguridad.\r\n\r\nCONTENIDO DEL CURSO\r\n\r\nIntroducción al curso\r\n\r\nMódulo 1: Amenazas, vulnerabilidades y ataques a la ciberseguridad\r\n\r\nMódulo 2: Protección de redes\r\n\r\nMódulo 3: Ataques a los fundamentos\r\n\r\nMódulo 4: Atacando lo que hacemos\r\n\r\nMódulo 5: Comunicación de red inalámbrica\r\n\r\nMódulo 6: Infraestructura de seguridad de redes\r\n\r\n◆ Examen de punto de control: Seguridad de la red\r\n\r\nMódulo 7: Sistema operativo Windows\r\n\r\nMódulo 8: Introducción a Linux\r\n\r\nMódulo 9: Protección de terminales\r\n\r\nMódulo 10: Principios, prácticas y procesos de ciberseguridad\r\n\r\n◆ Examen de punto de control: SO y Seguridad de Terminales\r\n\r\nEncuesta de fin de curso\r\n\r\n◆ Examen Final de Seguridad de Terminales (ESec)",
+      "archivo": "77c22462ff3649a8843dd90f9f2bc28c.pdf"
+    },
+    {
+      "id": "e40f924867d5488d8a3d5ad2a42f9188",
+      "titulo": "Introducción a Cisco Packet Tracer",
+      "emisor": "Cisco Network Academy",
+      "anio": "2025",
+      "descripcion": "Fundamentos básicos en Cisco Packet Tracer",
+      "archivo": "54b1a343099c41f5925232964814171e.pdf"
+    }
+  ],
+  "secciones": {
+    "parciales": [
+      {
+        "id": "af35412b7eaf4dc59b4e83787b19c1ff",
+        "titulo": "Parcial 1",
+        "descripcion": "Parcial Contrareloj, Desarrollé una aplicación web para una universidad, destinada a gestionar el personal de aseo.\r\nComo parte del examen, configuré un servidor de base de datos en una máquina virtual y realicé una simulación de red en Packet Tracer. Esta actividad me permitió trabajar con infraestructura más cercana a entornos empresariales reales.",
+        "fecha": "2026-05-12",
+        "archivo": "3589312fecfb47af938dd1f379d3262d.zip"
+      },
+      {
+        "id": "0495e26227f541e0a82b62b406251879",
+        "titulo": "Parcial 2",
+        "descripcion": "Finalmente, construí una aplicación web para “Chinos Café”, enfocada en la gestión de órdenes de pizza.\r\nAdemás del desarrollo, diseñé el diagrama de red y realicé una práctica de ciberseguridad centrada en la mitigación de ataques de fuerza bruta utilizando servicios SSH y FTP. Esta actividad integró programación, redes y seguridad ofensiva/defensiva en un solo proyecto.",
+        "fecha": "2026-06-16",
+        "archivo": "f122ee40e31d4eea86f1bec506cd1d8d.docx"
+      }
+    ],
+    "laboratorios": [],
+    "ejercicios": [
+      {
+        "id": "9176518b945e46b6b3e8b705be3f6936",
+        "titulo": "Ejercicio Práctico 1",
+        "descripcion": "Desarrollé mi primera aplicación web con Flask llamada “Sucesos y Más”, una página de noticias donde se podían publicar artículos, servicios y contenido relevante.\r\nAdemás, diseñé un diagrama de red y realicé su simulación en Cisco Packet Tracer, integrando el desarrollo web con la comprensión de cómo se comunican los servicios en una red.",
+        "fecha": "2026-04-24",
+        "archivo": "6962b7db7ee241c39741943d7be24b2e.zip"
+      },
+      {
+        "id": "bfb019519e9e4bc7858a7a9d6843979c",
+        "titulo": "Ejercicio Práctico 2",
+        "descripcion": "En este proyecto construimos una aplicación web para “Chiriquí Eats”, una plataforma donde distintos restaurantes podían publicar y administrar sus productos.\r\nEl trabajo también incluyó el diseño del diagrama de red y una simulación enfocada en mitigar ataques de denegación de servicio (DoS), lo que reforzó mis habilidades en seguridad y protección de aplicaciones.",
+        "fecha": "2026-05-29",
+        "archivo": "fe89ee6c0f274f6380f6d2cb9bf31b67.zip"
+      }
+    ],
+    "talleres": [
+      {
+        "id": "25fd001cd151493dbcf0b6c62ffb87b1",
+        "titulo": "Taller Práctico 1",
+        "descripcion": "Aplicamos los conceptos iniciales creando una aplicación con interfaz gráfica usando Tkinter. El programa incluía un menú con dos funciones:\r\n\r\nuna herramienta para que un profesor gestionara las calificaciones de sus estudiantes,\r\n\r\ny un módulo para realizar inscripciones de nuevos alumnos.\r\n\r\nEste taller me permitió comprender cómo interactúan los elementos visuales con la lógica del programa y cómo estructurar aplicaciones más completas.",
+        "fecha": "2026-04-10",
+        "archivo": "7dc5bf1b09cf49c08b00779077e966bd.zip"
+      }
+    ],
+    "investigaciones": [
+      {
+        "id": "4cfacae81b164c22be11b2297fed5d55",
+        "titulo": "Investigación 1 Cuadros Comparativos",
+        "descripcion": "Iniciamos con una exploración teórica del lenguaje Python. Investigamos su historia, sus características principales y las razones por las que es tan utilizado en la industria. También estudiamos las estructuras de datos fundamentales listas, tuplas, conjuntos y diccionarios entendiendo cómo funcionan y cómo se aplican en la resolución de problemas reales. Esta base fue esencial para los proyectos posteriores.",
+        "fecha": "2026-03-27",
+        "archivo": "be8e35189e97403695e6cf47fe3b9e31.pdf"
+      },
+      {
+        "id": "e17b8a73bb9441cfa7acaf2f40c2b6a0",
+        "titulo": "Investigación 1 Historia de Phyton",
+        "descripcion": "Investigamos su historia, sus características principales y las razones por las que es tan utilizado en la industria. También estudiamos las estructuras de datos fundamentales listas, tuplas, conjuntos y diccionarios entendiendo cómo funcionan y cómo se aplican en la resolución de problemas reales. Esta base fue esencial para los proyectos posteriores.",
+        "fecha": "2026-07-27",
+        "archivo": "e60460fba5b44a3ebec0205c44eb99a2.pdf"
+      }
+    ]
+  },
+  "habilidades": [
+    {
+      "id": "e42fe1db734b440c99dab52e855ffc54",
+      "nombre": "Javascript",
+      "nivel": 40,
+      "descripcion": "Creación de interfaces básicas y formularios web"
+    },
+    {
+      "id": "b61c16fec03e47ccb5a4f80ac8022238",
+      "nombre": "Python Flask",
+      "nivel": 45,
+      "descripcion": "Creación de paginas web a nivel básico, sincronizadas con bases de datos"
+    },
+    {
+      "id": "8e13eab4731f40a29ce7ae10d42b198f",
+      "nombre": "Manejo de maquinas virtuales",
+      "nivel": 60,
+      "descripcion": "Manejo de terminales de sistemas operativos linux"
+    }
+  ],
+  "expectativas": {
+    "inicio": "Al comenzar el curso de Programación II, espero adquirir una comprensión más sólida de cómo funciona el desarrollo web con Python y Flask. Busco aprender a estructurar aplicaciones de manera correcta, manejar rutas, plantillas, formularios y bases de datos, y comprender cómo estos elementos se integran en un proyecto real.\r\nTambién espero fortalecer mis bases de programación para avanzar hacia un nivel más profesional, conectando estos conocimientos con mi formación en ciberseguridad. Mi intención es entender cómo se construyen las aplicaciones que más adelante debo proteger, analizar o auditar.",
+    "logros": "A lo largo del desarrollo de la materia, he logrado construir páginas web funcionales utilizando Python y Flask, aplicando conceptos de rutas, plantillas, manejo de formularios y estructura profesional de proyectos.\r\n\r\nAdemás, he fortalecido mis habilidades en ciberseguridad al defender aplicaciones y servicios frente a ataques comunes, como intentos de DDoS, inyección de código, y otras técnicas empleadas en entornos ofensivos. Estas prácticas me han permitido comprender mejor cómo se comportan las aplicaciones bajo presión y cómo implementar medidas de protección efectivas.\r\nEstos avances representan un paso importante en mi formación, ya que integran el desarrollo web con la seguridad informática, dos áreas fundamentales en mi carrera de Ciberseguridad."
+  },
+  "galeria": [
+    {
+      "id": "734856816b9f4864b62d2a20d73a81bc",
+      "titulo": "prueba de ataques",
+      "descripcion": "monitoreo con wireshark",
+      "archivo": "3bf29c23cce3450bb14c02ebe1b991bb.jpeg"
+    },
+    {
+      "id": "19be42e552b84f5fb58e2356b529f1f4",
+      "titulo": "prueba de pagina web en la terminal",
+      "descripcion": "Prueba de uso de la página web en la terminal de windows",
+      "archivo": "9e4207fef4624e809f03ef14979f6ec8.jpeg"
+    }
+  ],
+  "actualizado": "2026-07-10T01:47:49"
+}

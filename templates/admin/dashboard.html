@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Administrar portafolio{% endblock %}
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-header">
+    <div>
+      <span class="eyebrow">Panel privado</span>
+      <h1>Administrar portafolio</h1>
+      <p>Los cambios se guardan en archivos JSON. No necesitas base de datos.</p>
+    </div>
+    <a class="button ghost" href="{{ url_for('admin_logout') }}">Cerrar sesión</a>
+  </div>
+
+  <details class="admin-panel" open>
+    <summary>Información general</summary>
+    <form method="post" action="{{ url_for('update_information') }}" enctype="multipart/form-data">
+      <div class="form-grid">
+        <label>Nombre de la materia
+          <input name="materia_nombre" value="{{ content.materia.nombre }}" required>
+        </label>
+        <label>Universidad
+          <input name="materia_universidad" value="{{ content.materia.universidad }}" required>
+        </label>
+        <label>Profesor
+          <input name="materia_profesor" value="{{ content.materia.profesor }}" required>
+        </label>
+        <label class="full-field">Descripción de la materia
+          <textarea name="materia_descripcion" rows="4">{{ content.materia.descripcion }}</textarea>
+        </label>
+
+        <div class="form-divider full-field">Estudiante</div>
+
+        <label>Nombre
+          <input name="estudiante_nombre" value="{{ content.estudiante.nombre }}" required>
+        </label>
+        <label>Cédula
+          <input name="estudiante_cedula" value="{{ content.estudiante.cedula }}">
+        </label>
+        <label>Carrera
+          <input name="estudiante_carrera" value="{{ content.estudiante.carrera }}">
+        </label>
+        <label>Facultad
+          <input name="estudiante_facultad" value="{{ content.estudiante.facultad }}">
+        </label>
+        <label>Centro regional
+          <input name="estudiante_centro" value="{{ content.estudiante.centro }}">
+        </label>
+        <label>Correo
+          <input type="email" name="estudiante_correo" value="{{ content.estudiante.correo }}">
+        </label>
+        <label>GitHub
+          <input type="url" name="estudiante_github" value="{{ content.estudiante.github }}">
+        </label>
+        <label>LinkedIn
+          <input type="url" name="estudiante_linkedin" value="{{ content.estudiante.linkedin }}">
+        </label>
+        <label class="full-field">Descripción personal
+          <textarea name="estudiante_descripcion" rows="4">{{ content.estudiante.descripcion }}</textarea>
+        </label>
+        <label class="full-field">Foto del estudiante
+          <input type="file" name="foto" accept=".png,.jpg,.jpeg,.webp">
+        </label>
+      </div>
+      <button class="button primary" type="submit">Guardar información</button>
+    </form>
+  </details>
+
+  <details class="admin-panel">
+    <summary>Certificaciones</summary>
+    <form method="post" action="{{ url_for('add_certification') }}" enctype="multipart/form-data">
+      <div class="form-grid">
+        <label>Título
+          <input name="titulo" required>
+        </label>
+        <label>Institución emisora
+          <input name="emisor">
+        </label>
+        <label>Año
+          <input name="anio" inputmode="numeric">
+        </label>
+        <label>Archivo o imagen
+          <input type="file" name="archivo">
+        </label>
+        <label class="full-field">Descripción
+          <textarea name="descripcion" rows="3"></textarea>
+        </label>
+      </div>
+      <button class="button primary" type="submit">Agregar certificación</button>
+    </form>
+
+    <div class="admin-list">
+      {% for item in content.certificaciones %}
+        <div class="admin-list-item">
+          <div><strong>{{ item.titulo }}</strong><small>{{ item.emisor }} {{ item.anio }}</small></div>
+          <form method="post" action="{{ url_for('delete_certification', item_id=item.id) }}" onsubmit="return confirm('¿Eliminar esta certificación?')">
+            <button class="danger-button">Eliminar</button>
+          </form>
+        </div>
+      {% else %}
+        <p class="muted">No hay certificaciones todavía.</p>
+      {% endfor %}
+    </div>
+  </details>
+
+  <details class="admin-panel" id="habilidades"><summary>Mis habilidades</summary>
+    <form method="post" action="{{ url_for('add_skill') }}"><div class="form-grid">
+      <label>Nombre<input name="nombre" required></label><label>Nivel<input type="number" name="nivel" min="0" max="100" value="70" required></label>
+      <label class="full-field">Descripción<textarea name="descripcion" rows="3"></textarea></label>
+    </div><button class="button primary" type="submit">Agregar habilidad</button></form>
+    <div class="admin-list">{% for item in content.habilidades %}<div class="admin-list-item"><div><strong>{{ item.nombre }} · {{ item.nivel }}%</strong><small>{{ item.descripcion }}</small></div><form method="post" action="{{ url_for('delete_skill', item_id=item.id) }}"><button class="danger-button">Eliminar</button></form></div>{% else %}<p class="muted">No hay habilidades todavía.</p>{% endfor %}</div>
+  </details>
+
+  <details class="admin-panel" id="expectativas"><summary>Expectativas del curso</summary>
+    <form method="post" action="{{ url_for('update_expectations') }}"><div class="form-grid">
+      <label class="full-field">Expectativas al iniciar<textarea name="inicio" rows="4">{{ content.expectativas.inicio }}</textarea></label>
+      <label class="full-field">Lo que he logrado<textarea name="logros" rows="4">{{ content.expectativas.logros }}</textarea></label>
+    </div><button class="button primary" type="submit">Guardar expectativas</button></form>
+  </details>
+
+  <details class="admin-panel" id="galeria"><summary>Galería académica</summary>
+    <form method="post" action="{{ url_for('add_gallery_image') }}" enctype="multipart/form-data"><div class="form-grid">
+      <label>Título<input name="titulo"></label><label>Imagen<input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp,.gif" required></label>
+      <label class="full-field">Descripción<textarea name="descripcion" rows="3"></textarea></label>
+    </div><button class="button primary" type="submit">Agregar imagen</button></form>
+    <div class="admin-list">{% for item in content.galeria %}<div class="admin-list-item"><div><strong>{{ item.titulo }}</strong><small>{{ item.descripcion }}</small></div><form method="post" action="{{ url_for('delete_gallery_image', item_id=item.id) }}"><button class="danger-button">Eliminar</button></form></div>{% else %}<p class="muted">No hay imágenes todavía.</p>{% endfor %}</div>
+  </details>
+
+  {% for key, label in section_labels.items() %}
+  <details class="admin-panel" id="{{ key }}">
+    <summary>{{ label }}</summary>
+    <form method="post" action="{{ url_for('add_section_item', section=key) }}" enctype="multipart/form-data">
+      <div class="form-grid">
+        <label>Título
+          <input name="titulo" required>
+        </label>
+        <label>Fecha
+          <input type="date" name="fecha">
+        </label>
+        <label class="full-field">Descripción
+          <textarea name="descripcion" rows="3"></textarea>
+        </label>
+        <label class="full-field">Archivo
+          <input type="file" name="archivo">
+        </label>
+      </div>
+      <button class="button primary" type="submit">Agregar a {{ label }}</button>
+    </form>
+
+    <div class="admin-list">
+      {% for item in content.secciones[key] %}
+        <div class="admin-list-item">
+          <div>
+            <strong>{{ item.titulo }}</strong>
+            <small>{{ item.fecha }}{% if item.archivo %} · con archivo{% endif %}</small>
+          </div>
+          <form method="post" action="{{ url_for('delete_section_item', section=key, item_id=item.id) }}" onsubmit="return confirm('¿Eliminar este elemento?')">
+            <button class="danger-button">Eliminar</button>
+          </form>
+        </div>
+      {% else %}
+        <p class="muted">No hay elementos todavía.</p>
+      {% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}
